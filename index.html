@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071629">
+<title>Gas Leakage Warning System | Class 9E</title>
+<style>
+:root{--bg:#061323;--panel:#0d2239;--panel2:#102b46;--cyan:#27c8ff;--yellow:#ffd43b;--white:#eef7ff;--muted:#a9bfd2;--green:#40df9a;--red:#ff5d69}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#123a5b 0,transparent 30%),linear-gradient(160deg,#061323,#081a2c 55%,#04101d);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+header{padding:18px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #21415c;position:sticky;top:0;background:#061323eF;backdrop-filter:blur(12px);z-index:5}
+.brand{font-weight:900;letter-spacing:1px}.brand span{color:var(--yellow)}nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:.9rem}nav a:hover{color:var(--cyan)}
+.hero{padding:76px 7% 58px;display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center;max-width:1200px;margin:auto}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:3px;font-size:.78rem}.hero h1{font-size:clamp(2.5rem,7vw,5.4rem);line-height:.98;margin:15px 0}.hero h1 span{color:var(--yellow)}.hero p{color:var(--muted);max-width:650px;font-size:1.08rem}
+.pill{display:inline-block;border:1px solid #2a5977;color:#bfeeff;border-radius:50px;padding:7px 13px;font-size:.8rem;margin:5px 5px 5px 0}
+.hero-card{background:linear-gradient(145deg,#123656,#09192b);border:1px solid #276183;border-radius:25px;padding:25px;box-shadow:0 20px 70px #0007;text-align:center}
+.sensor{width:140px;height:140px;margin:5px auto 15px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#1b4969,#071727 68%);border:2px solid var(--cyan);box-shadow:0 0 35px #27c8ff55;font-size:3.7rem}
+.hero-card strong{font-size:1.2rem}.hero-card small{color:var(--muted)}
+.btn{display:inline-block;background:var(--yellow);color:#071323;text-decoration:none;padding:12px 19px;border-radius:12px;font-weight:900;margin-top:12px}
+section{padding:54px 7%;max-width:1200px;margin:auto}.section-tag{color:var(--cyan);font-size:.75rem;font-weight:900;letter-spacing:2px;text-transform:uppercase}h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:6px 0 22px}.lead{color:var(--muted);max-width:800px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid #24435d;border-radius:17px;padding:19px}.card .num{color:var(--yellow);font-weight:900;font-size:.8rem}.card h3{margin:6px 0;font-size:1.04rem}.card p{margin:0;color:var(--muted);font-size:.91rem}
+.steps{display:grid;gap:12px;max-width:850px}.step{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start;background:#0d2239;border:1px solid #24435d;padding:15px;border-radius:14px}.step b{width:38px;height:38px;border-radius:12px;background:var(--cyan);color:#041323;display:grid;place-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.info{background:#0d2239;border:1px solid #24435d;border-radius:18px;padding:22px}.info li{margin:8px 0;color:var(--muted)}.good{color:var(--green)}.warn{color:var(--yellow)}
+.callout{border-left:4px solid var(--yellow);background:#2b2818;padding:16px 19px;border-radius:0 12px 12px 0;color:#f7e9b1}
+footer{margin-top:35px;padding:45px 7%;text-align:center;background:#040d17;border-top:1px solid #1e3c56}footer .names{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;color:var(--yellow)}footer p{color:var(--muted);margin:5px}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s}.reveal.show{opacity:1;transform:none}
+@media(max-width:760px){header{display:block}nav{margin-top:10px;gap:12px}.hero{grid-template-columns:1fr;padding-top:48px}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}section{padding:42px 6%}.hero{padding-left:6%;padding-right:6%}}
+</style>
+</head>
+<body>
+<header><div class="brand">⚡ GD <span>GLOBAL</span> SCHOOL</div><nav><a href="#components">Components</a><a href="#working">Working</a><a href="#uses">Applications</a><a href="#safety">Safety</a></nav></header>
+<main>
+<div class="hero">
+ <div><div class="eyebrow">CLASS PROJECT • SCIENCE & TECHNOLOGY</div><h1>GAS LEAKAGE<br><span>WARNING SYSTEM</span></h1>
+ <p>A smart Arduino-based demonstration that senses changes in the surrounding air and gives a visual and sound alert when the sensor reading crosses a preset level.</p>
+ <span class="pill">Arduino UNO</span><span class="pill">MQ-2 Sensor</span><span class="pill">OLED Display</span>
+ <br><a class="btn" href="#working">Explore how it works ↓</a></div>
+ <div class="hero-card"><div class="sensor">⌁</div><strong>DETECT EARLY • STAY SAFE</strong><br><small>Sense · Process · Alert</small><p style="font-size:.88rem">A student prototype explaining the basics of electronic gas-warning systems.</p></div>
+</div>
+<section id="components" class="reveal"><div class="section-tag">01 / Project kit</div><h2>Components Required</h2><p class="lead">The parts below work together to sense, process and display the system status.</p>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>Arduino UNO SMD Board</h3><p>The main controller; reads the sensor and controls the indicators.</p></div>
+<div class="card"><div class="num">02</div><h3>MQ-2 Gas Sensor Module</h3><p>Responds to smoke, LPG and certain flammable gases in the air.</p></div>
+<div class="card"><div class="num">03</div><h3>0.91-inch OLED Display (128×32 I2C)</h3><p>Shows sensor readings or status messages.</p></div>
+<div class="card"><div class="num">04</div><h3>5V Active Buzzer</h3><p>Produces an audible warning signal.</p></div>
+<div class="card"><div class="num">05</div><h3>Red LEDs</h3><p>Indicate a warning condition.</p></div>
+<div class="card"><div class="num">06</div><h3>Green LEDs</h3><p>Indicate normal status in the demonstration.</p></div>
+<div class="card"><div class="num">07</div><h3>220Ω Resistors</h3><p>Limit current through the LEDs.</p></div>
+<div class="card"><div class="num">08</div><h3>Breadboard (400 Tie Points)</h3><p>Allows circuit connections without soldering.</p></div>
+<div class="card"><div class="num">09</div><h3>Male-to-Male Jumper Wires</h3><p>Connect components across the breadboard.</p></div>
+<div class="card"><div class="num">10</div><h3>Male-to-Female Jumper Wires</h3><p>Connect module pins to the circuit.</p></div>
+<div class="card"><div class="num">11</div><h3>USB Type-B Cable</h3><p>Connects the Arduino to a computer or suitable USB power source.</p></div>
+</div></section>
+<section id="working" class="reveal"><div class="section-tag">02 / How it works</div><h2>Working Principle</h2><p class="lead">The project follows a simple cycle: sensing → processing → alerting.</p>
+<div class="steps">
+<div class="step"><b>1</b><div><strong>Air monitoring</strong><br><span style="color:var(--muted)">The MQ-2 sensor continuously responds to the surrounding air.</span></div></div>
+<div class="step"><b>2</b><div><strong>Signal to Arduino</strong><br><span style="color:var(--muted)">The sensor output is read by the Arduino UNO.</span></div></div>
+<div class="step"><b>3</b><div><strong>Reading check</strong><br><span style="color:var(--muted)">The program compares the reading with a preset threshold.</span></div></div>
+<div class="step"><b>4</b><div><strong>Normal indication</strong><br><span style="color:var(--muted)">When the reading is below the threshold, the green LED indicates normal status.</span></div></div>
+<div class="step"><b>5</b><div><strong>Warning indication</strong><br><span style="color:var(--muted)">When the reading reaches the threshold, the red LED and buzzer provide an alert.</span></div></div>
+<div class="step"><b>6</b><div><strong>Display update</strong><br><span style="color:var(--muted)">The OLED displays the reading or current status.</span></div></div>
+</div></section>
+<section class="reveal"><div class="section-tag">03 / Learning goals</div><h2>Objectives & Main Functions</h2><div class="two">
+<div class="info"><h3>Project Objectives</h3><ul><li>Understand the basic idea of gas sensing.</li><li>Learn how sensors connect with a microcontroller.</li><li>Demonstrate sound and light alerts.</li><li>Explore how electronic warning systems work.</li></ul></div>
+<div class="info"><h3>Why each part matters</h3><ul><li>Arduino: brain of the project.</li><li>MQ-2: sensing element.</li><li>OLED: information display.</li><li>Buzzer + LEDs: alert indicators.</li><li>Wires + breadboard: circuit connections.</li></ul></div>
+</div></section>
+<section id="uses" class="reveal"><div class="section-tag">04 / Where the idea is useful</div><h2>Applications & Advantages</h2><div class="two">
+<div class="info"><h3 class="good">Applications</h3><ul><li>School science and electronics demonstrations.</li><li>Learning about gas-safety alert concepts.</li><li>Understanding monitoring systems used in kitchens, labs and industries.</li></ul></div>
+<div class="info"><h3 class="good">Advantages</h3><ul><li>Combines sound and visual alerts.</li><li>Shows system status on an OLED.</li><li>Encourages practical learning of Arduino.</li><li>Simple prototype using commonly available parts.</li></ul></div>
+</div></section>
+<section id="safety" class="reveal"><div class="section-tag">05 / Important note</div><h2>Limitations & Safety</h2><div class="callout"><strong>Important:</strong> This is an educational school prototype, not a certified gas detector or life-safety device.</div>
+<div class="info" style="margin-top:15px"><ul><li>MQ-2 readings depend on warm-up, calibration, sensor placement and environmental conditions.</li><li>The module does not reliably identify the exact gas or measure a real leak concentration without proper calibration.</li><li>Never test the project by releasing gas, using a flame or creating smoke.</li><li>Do not rely on this model to protect people or property. Use certified gas detectors and follow adult/teacher safety instructions.</li></ul></div></section>
+<section class="reveal"><div class="section-tag">06 / Final thoughts</div><h2>Conclusion</h2><p class="lead">The Gas Leakage Warning System demonstrates how a sensor, microcontroller, display and alarm indicators can work together. It helps us understand the basic concept of detecting an unusual sensor reading and giving an early warning.</p></section>
+</main>
+<footer><div class="section-tag">PROJECT DEVELOPED BY</div><div class="names">Siddhant Singh & Prince Yadav</div><p>Class 9th • Section E</p><p style="margin-top:18px;font-size:.85rem">A Smart Project for a Safer Tomorrow ⚡</p></footer>
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body></html>
